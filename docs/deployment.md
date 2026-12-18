@@ -40,11 +40,9 @@ Confirm `.env` is not listed by `git status`; it contains local settings and mus
 
 In the Render API service, set `FRONTEND_URL` to the Vercel URL and `CORS_ORIGINS` to that same URL, then redeploy.
 
-For each provider you use, set its callback in Render and register that exact callback in the provider console:
+OAuth callbacks default to the Render API service URL. The Settings page displays the exact callback for each provider. Register that callback in the provider console, then add the provider client ID and secret to the Render API service's **Environment** settings and redeploy. If you set a `*_REDIRECT_URI` variable explicitly, it must match the callback shown in Settings.
 
-- `https://YOUR-API.onrender.com/api/integrations/youtube/callback`
-- `https://YOUR-API.onrender.com/api/integrations/meta/callback`
-- `https://YOUR-API.onrender.com/api/integrations/linkedin/callback`
+Provider credentials are optional. Until they are added, their cards show **SETUP** and connection buttons stay disabled.
 
 Configure SMTP in Render if password-reset emails must be delivered.
 

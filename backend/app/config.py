@@ -26,6 +26,18 @@ CORS_ORIGINS = [
 ]
 FRONTEND_URL = os.getenv("FRONTEND_URL", "http://127.0.0.1:5173").rstrip("/")
 APP_ENV = os.getenv("APP_ENV", "development").strip().lower()
+RENDER_EXTERNAL_URL = os.getenv("RENDER_EXTERNAL_URL", "").rstrip("/")
+
+
+def _oauth_redirect_uri(environment_name: str, path: str) -> str:
+    configured = os.getenv(environment_name, "").strip()
+    if configured:
+        return configured
+    if RENDER_EXTERNAL_URL:
+        return f"{RENDER_EXTERNAL_URL}{path}"
+    return f"http://localhost:8000{path}"
+
+
 SMTP_HOST = os.getenv("SMTP_HOST", "").strip()
 SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
 SMTP_USERNAME = os.getenv("SMTP_USERNAME", "").strip()
@@ -33,23 +45,23 @@ SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
 SMTP_FROM_EMAIL = os.getenv("SMTP_FROM_EMAIL", "").strip()
 YOUTUBE_CLIENT_ID = os.getenv("YOUTUBE_CLIENT_ID", "").strip()
 YOUTUBE_CLIENT_SECRET = os.getenv("YOUTUBE_CLIENT_SECRET", "").strip()
-YOUTUBE_REDIRECT_URI = os.getenv(
-    "YOUTUBE_REDIRECT_URI", "http://localhost:8000/api/integrations/youtube/callback"
-).strip()
+YOUTUBE_REDIRECT_URI = _oauth_redirect_uri(
+    "YOUTUBE_REDIRECT_URI", "/api/integrations/youtube/callback"
+)
 YOUTUBE_CONFIGURED = bool(YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET)
 
 META_APP_ID = os.getenv("META_APP_ID", "").strip()
 META_APP_SECRET = os.getenv("META_APP_SECRET", "").strip()
-META_REDIRECT_URI = os.getenv(
-    "META_REDIRECT_URI", "http://localhost:8000/api/integrations/meta/callback"
-).strip()
+META_REDIRECT_URI = _oauth_redirect_uri(
+    "META_REDIRECT_URI", "/api/integrations/meta/callback"
+)
 META_CONFIGURED = bool(META_APP_ID and META_APP_SECRET)
 
 LINKEDIN_CLIENT_ID = os.getenv("LINKEDIN_CLIENT_ID", "").strip()
 LINKEDIN_CLIENT_SECRET = os.getenv("LINKEDIN_CLIENT_SECRET", "").strip()
-LINKEDIN_REDIRECT_URI = os.getenv(
-    "LINKEDIN_REDIRECT_URI", "http://localhost:8000/api/integrations/linkedin/callback"
-).strip()
+LINKEDIN_REDIRECT_URI = _oauth_redirect_uri(
+    "LINKEDIN_REDIRECT_URI", "/api/integrations/linkedin/callback"
+)
 LINKEDIN_API_VERSION = os.getenv("LINKEDIN_API_VERSION", "202610").strip()
 LINKEDIN_READ_POSTS = os.getenv("LINKEDIN_READ_POSTS", "false").strip().lower() in {"true", "1", "yes"}
 LINKEDIN_READ_POST_ANALYTICS = os.getenv("LINKEDIN_READ_POST_ANALYTICS", "false").strip().lower() in {"true", "1", "yes"}

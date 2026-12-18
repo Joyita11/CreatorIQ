@@ -668,7 +668,7 @@ def linkedin_connect_url(
         raise HTTPException(status_code=403, detail="Social channels must be authorized from their creator workspace.")
     require_workspace_manager(active)
     if not LINKEDIN_CONFIGURED:
-        raise HTTPException(503, "Set LINKEDIN_CLIENT_ID and LINKEDIN_CLIENT_SECRET in the project .env, then restart the backend.")
+        raise HTTPException(503, "Set LINKEDIN_CLIENT_ID and LINKEDIN_CLIENT_SECRET in the API service environment, then redeploy it.")
     state = secrets.token_urlsafe(32)
     db.add(OAuthState(state=state, user_id=user.id, workspace_id=active.workspace.id, platform="linkedin", expires_at=_now() + timedelta(minutes=10)))
     db.commit()
@@ -728,7 +728,7 @@ def meta_connect_url(
         raise HTTPException(status_code=403, detail="Social channels must be authorized from their creator workspace.")
     require_workspace_manager(active)
     if not META_CONFIGURED:
-        raise HTTPException(503, "Set META_APP_ID and META_APP_SECRET in the project .env, then restart the backend.")
+        raise HTTPException(503, "Set META_APP_ID and META_APP_SECRET in the API service environment, then redeploy it.")
     if platform not in {"facebook", "instagram"}:
         raise HTTPException(422, "Choose either Facebook or Instagram for Meta authorization.")
     scopes = META_FACEBOOK_SCOPES if platform == "facebook" else META_INSTAGRAM_SCOPES

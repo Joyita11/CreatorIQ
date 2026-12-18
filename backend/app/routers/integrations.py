@@ -17,7 +17,9 @@ from sqlalchemy.orm import Session
 from app.config import (
     FRONTEND_URL,
     LINKEDIN_CONFIGURED,
+    LINKEDIN_REDIRECT_URI,
     META_CONFIGURED,
+    META_REDIRECT_URI,
     YOUTUBE_CLIENT_ID,
     YOUTUBE_CLIENT_SECRET,
     YOUTUBE_CONFIGURED,
@@ -769,6 +771,12 @@ def integration_status(active: ActiveWorkspace = Depends(get_active_workspace), 
             "facebook": META_CONFIGURED,
             "linkedin": LINKEDIN_CONFIGURED,
         },
+        "redirect_uris": {
+            "youtube": YOUTUBE_REDIRECT_URI,
+            "instagram": META_REDIRECT_URI,
+            "facebook": META_REDIRECT_URI,
+            "linkedin": LINKEDIN_REDIRECT_URI,
+        },
         "accounts": [
             {
                 "id": account.id,
@@ -798,7 +806,7 @@ def youtube_connect_url(
     if not YOUTUBE_CONFIGURED:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-            detail="Add YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET to the project .env file, then restart the backend.",
+            detail="Set YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET in the API service environment, then redeploy it.",
         )
     state = secrets.token_urlsafe(32)
     db.add(OAuthState(state=state, user_id=user.id, workspace_id=active.workspace.id, platform="youtube", expires_at=_utcnow() + timedelta(minutes=10)))
