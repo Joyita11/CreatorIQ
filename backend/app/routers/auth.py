@@ -5,6 +5,7 @@ import smtplib
 from datetime import datetime, timedelta, timezone
 from email.message import EmailMessage
 
+import httpx
 from fastapi import APIRouter, Depends, HTTPException, status
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
@@ -39,16 +40,40 @@ class ResetPasswordRequest(BaseModel):
 
 
 def _send_reset_link(user: User, link: str) -> None:
-    if config.SMTP_HOST and config.SMTP_FROM_EMAIL:
+    subject = "Reset your CreatorIQ password"
+    body = (
+        f"Hello {user.full_name},\n\nUse this link to reset your CreatorIQ password. "
+        f"It expires in 30 minutes and can only be used once:\n\n{link}\n\n"
+        "If you did not request this, you can ignore this email."
+    )
+    if config.RESEND_API_KEY and config.RESEND_FROM_EMAIL:
+        try:
+            response = httpx.post(
+                "https://api.resend.com/emails",
+                headers={"Authorization": f"Bearer {config.RESEND_API_KEY}"},
+                json={
+                    "from": config.RESEND_FROM_EMAIL,
+                    "to": [user.email],
+                    "subject": subject,
+                    "text": body,
+                    "html": (
+                        "<p>Use the link below to reset your CreatorIQ password. "
+                        "It expires in 30 minutes and can only be used once.</p>"
+                        f'<p><a href="{link}">Reset your password</a></p>'
+                        "<p>If you did not request this, you can ignore this email.</p>"
+                    ),
+                },
+                timeout=15,
+            )
+            response.raise_for_status()
+        except httpx.HTTPError:
+            logger.exception("Could not send password reset email through Resend.")
+    elif config.SMTP_HOST and config.SMTP_FROM_EMAIL:
         message = EmailMessage()
-        message["Subject"] = "Reset your CreatorIQ password"
+        message["Subject"] = subject
         message["From"] = config.SMTP_FROM_EMAIL
         message["To"] = user.email
-        message.set_content(
-            f"Hello {user.full_name},\n\nUse this link to reset your CreatorIQ password. "
-            f"It expires in 30 minutes and can only be used once:\n\n{link}\n\n"
-            "If you did not request this, you can ignore this email."
-        )
+        message.set_content(body)
         try:
             if config.SMTP_PORT == 465:
                 with smtplib.SMTP_SSL(config.SMTP_HOST, config.SMTP_PORT, timeout=10) as server:
@@ -67,6 +92,8 @@ def _send_reset_link(user: User, link: str) -> None:
                 logger.info("Development password reset link for %s: %s", user.email, link)
     elif config.APP_ENV in {"development", "local"}:
         logger.info("Development password reset link for %s: %s", user.email, link)
+    else:
+        logger.warning("Password reset email is unavailable because no email provider is configured.")
 
 
 @router.post("/forgot-password")
@@ -88,7 +115,11 @@ def forgot_password(payload: ForgotPasswordRequest, db: Session = Depends(get_db
         db.commit()
         _send_reset_link(user, f"{config.FRONTEND_URL}/reset-password?token={raw_token}")
     response = {"message": "If an active account matches that email, password reset instructions have been sent."}
-    if config.APP_ENV in {"development", "local"} and not (config.SMTP_HOST and config.SMTP_FROM_EMAIL):
+    email_configured = bool(
+        (config.RESEND_API_KEY and config.RESEND_FROM_EMAIL)
+        or (config.SMTP_HOST and config.SMTP_FROM_EMAIL)
+    )
+    if config.APP_ENV in {"development", "local"} and not email_configured:
         response["delivery_hint"] = "For local development, check the backend terminal for the reset link."
     return response
 

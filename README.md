@@ -104,7 +104,7 @@ Compose runs PostgreSQL, applies the migration, and starts the API and frontend.
 The project starts without social API credentials. Add a provider's credentials to the ignored root `.env` file to enable its **Connect** action in Settings. Never put OAuth secrets in `frontend/.env` or a `VITE_` variable.
 
 1. In Google Cloud Console, create a project and enable **YouTube Data API v3**, **YouTube Analytics API**, and **YouTube Reporting API**. The Reporting API supplies the daily video-reach report used for thumbnail impressions and click-through rate.
-2. Configure the OAuth consent screen. While the app is in Testing, add the Google account you will use as a test user.
+2. Configure the OAuth consent screen as an External app. While the app is in Testing, add every Google account that needs to connect under **Google Auth Platform → Audience → Test users**. Testing permits up to 100 listed users and Google expires test authorizations after seven days.
 3. Create an OAuth 2.0 Client ID with application type **Web application**.
 4. Add this exact authorized redirect URI: `http://localhost:8000/api/integrations/youtube/callback`.
 5. Put the client ID and secret in the project root `.env`:
@@ -118,6 +118,8 @@ VITE_API_BASE_URL=/api
 ~~~
 
 Restart the FastAPI server, sign in, open **Settings → Connected channels**, connect the account, then choose **Sync now**. Each provider has a different developer-app setup and approval process; use the exact callback URI shown in Settings and in `.env.example`.
+
+For accounts outside the test-user list, publish the OAuth app to **In production** in Google Auth Platform → Audience. Because CreatorIQ requests YouTube Analytics read access, Google may require OAuth verification before broad public use. An unverified published app can show a warning and is subject to Google's user cap. CreatorIQ does not contain a fixed testing channel ID. Each creator authorizes the Google account that owns the channel they want to connect.
 
 The app requests read-only scopes. The existing YouTube Analytics read-only scope also authorizes the Reporting API, so enabling the service does not require a new OAuth scope. Its first reach report can take up to 48 hours after the first sync. Creator analytics require OAuth consent; there is no universal 32-character API key. OAuth access and refresh tokens are encrypted before storage. Keep `SECRET_KEY` stable after accounts have connected, because it also protects stored provider tokens. Disconnecting an account deletes its associated synchronized data.
 
@@ -183,13 +185,25 @@ Migrations `0004_workspaces_and_access` and `0005_invitation_recipient_workspace
 
 For local PostgreSQL/container checks, start the base stack from the project root with `docker compose up --build -d`. For public hosting without server administration, use the GitHub + Render + Vercel steps in your deployment guide. Keep one API instance while report scheduling and revenue alerts run inside the API process.
 
-## Create an administrator
+## Check or create an administrator
 
-Register an account first, then in another Git Bash terminal:
+Register an account first. From Git Bash, check its role against the database configured in the project `.env`:
 
 ~~~bash
 cd "/c/Users/Joyita Mukherjee/OneDrive/MyDoc/ChatGPT/Infosys Project/backend"
+../.venv/Scripts/python.exe -m app.cli check-admin your-email@example.com
+~~~
+
+To check or promote an account in the Render database, paste the database's **External Database URL** into a hidden prompt. In Render, open the Postgres resource → **Connect** and copy its External URL. Keep the value private.
+
+~~~bash
+cd "/c/Users/Joyita Mukherjee/OneDrive/MyDoc/ChatGPT/Infosys Project/backend"
+read -rsp "Paste Render External Database URL: " DATABASE_URL; printf '\n'
+export DATABASE_URL
+../.venv/Scripts/python.exe -m app.cli check-admin your-email@example.com
+# If it prints creator, agency, or marketing, promote that registered account:
 ../.venv/Scripts/python.exe -m app.cli set-role your-email@example.com admin
+unset DATABASE_URL
 ~~~
 
 Sign out and back in to refresh the role. Administrators can then assign creator, agency, marketing, or admin account types from **Platform users**.

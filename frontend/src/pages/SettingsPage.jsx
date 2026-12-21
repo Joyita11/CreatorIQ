@@ -71,7 +71,11 @@ export default function SettingsPage() {
       const reason = params.get("reason");
       const detail = params.get("detail");
       const label = provider === "meta" ? "Meta" : provider === "linkedin" ? "LinkedIn" : "YouTube";
-      const message = reason === "access_denied" ? `${label} access was cancelled. You can connect whenever you’re ready.` : detail ? `${label} connection failed: ${detail}` : `${label} could not complete the connection. Check its developer app setup and try again.`;
+      const message = reason === "access_denied" && provider === "youtube"
+        ? "Google did not authorize this account. If the OAuth app is in Testing, add this Google account under Google Auth Platform → Audience → Test users, then retry."
+        : reason === "access_denied"
+          ? `${label} access was cancelled. You can connect whenever you’re ready.`
+          : detail ? `${label} connection failed: ${detail}` : `${label} could not complete the connection. Check its developer app setup and try again.`;
       setIntegrationError(message);
       if (provider === "meta" && params.get("platform") === "instagram") setInstagramFeedback(message);
     }

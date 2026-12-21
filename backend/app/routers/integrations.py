@@ -250,7 +250,7 @@ def _refresh_access_token(account: SocialAccount, db: Session) -> str:
         logger.warning("Google rejected token refresh for YouTube account %s: %s", account.id, detail[:200])
         lowered = detail.lower()
         if "invalid_client" in lowered:
-            raise ProviderError("Google rejected the OAuth client credentials. Check YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET in .env.") from exc
+            raise ProviderError("Google rejected the OAuth client credentials. Check YOUTUBE_CLIENT_ID and YOUTUBE_CLIENT_SECRET in the API service Environment settings.") from exc
         if "invalid_grant" in lowered or "expired" in lowered or "revoked" in lowered:
             raise ProviderError("YouTube permission expired or was revoked. Reconnect the account from Settings.") from exc
         raise ProviderError(f"Google could not refresh YouTube access: {detail}") from exc

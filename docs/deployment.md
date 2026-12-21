@@ -44,7 +44,11 @@ OAuth callbacks default to the Render API service URL. The Settings page display
 
 Provider credentials are optional. Until they are added, their cards show **SETUP** and connection buttons stay disabled.
 
-Configure SMTP in Render if password-reset emails must be delivered.
+To deliver production password-reset emails on Render Free, create a Resend account, verify a sending domain, and add `RESEND_API_KEY` plus `RESEND_FROM_EMAIL` to the Render API service's **Environment** settings. Redeploy the API after saving. `RESEND_FROM_EMAIL` must use the verified sender, for example `CreatorIQ <no-reply@your-domain.com>`. The API sends through Resend over HTTPS. SMTP remains available if your host and plan permit the selected SMTP port.
+
+To let additional Google accounts connect YouTube while the OAuth app is in Testing, add them under Google Auth Platform → Audience → Test users. To allow public accounts, publish the app to In production and complete Google's requested verification for the YouTube scopes. CreatorIQ has no fixed YouTube channel ID; the person connecting authorizes the channel owned by their Google account.
+
+To make a registered Render account an administrator, run `app.cli set-role` locally with the Render database's External URL in `DATABASE_URL`. The Git Bash commands and role check are in the README's **Check or create an administrator** section. Keep the database URL private.
 
 ## Notes
 
