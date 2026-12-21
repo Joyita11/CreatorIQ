@@ -1,7 +1,8 @@
 import { ArrowRight, Check, Eye, EyeOff, LineChart, ShieldCheck, Sparkles } from "lucide-react";
 import { useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
+import { api } from "../api";
 
 const valuePoints = [
   "Creators keep ownership of their connected channels",
@@ -11,9 +12,11 @@ const valuePoints = [
 
 export default function AuthPage({ mode }) {
   const isRegister = mode === "register";
-  const { user, signIn, signUp } = useAuth();
+  const { user, signIn } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ full_name: "", email: "", password: "", workspace_type: "creator" });
+  const location = useLocation();
+  const [form, setForm] = useState({ full_name: "", email: location.state?.email || "", password: "", workspace_type: "creator" });
+  const [registered, setRegistered] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -30,10 +33,24 @@ export default function AuthPage({ mode }) {
     setSubmitting(true);
     try {
       if (isRegister) {
-        await signUp(form);
+        await api.register(form);
+        setRegistered(true);
       } else {
         await signIn({ email: form.email, password: form.password });
+        navigate("/dashboard");
       }
+    } catch (submitError) {
+      setError(submitError.message);
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function openWorkspace() {
+    setError("");
+    setSubmitting(true);
+    try {
+      await signIn({ email: form.email, password: form.password });
       navigate("/dashboard");
     } catch (submitError) {
       setError(submitError.message);
@@ -45,7 +62,7 @@ export default function AuthPage({ mode }) {
   return (
     <div className="auth-page">
       <section className="auth-story">
-        <Link className="brand auth-brand" to="/login">
+        <Link className="brand auth-brand" to="/">
           <span className="brand-mark"><LineChart size={20} strokeWidth={2.5} /></span>
           <span>creator<span className="brand-iq">iq</span></span>
         </Link>
@@ -63,8 +80,13 @@ export default function AuthPage({ mode }) {
       </section>
 
       <section className="auth-panel">
-        <div className="auth-panel-top"><span>{isRegister ? "New to CreatorIQ?" : "Your creative work, in focus."}</span>{!isRegister && <Link to="/register">Create an account</Link>}</div>
+        <div className="auth-panel-top"><Link to="/">Home</Link><span>{isRegister ? "Already registered?" : "New to CreatorIQ?"}</span><Link to={isRegister ? "/login" : "/register"}>{isRegister ? "Sign in" : "Create an account"}</Link></div>
         <div className="auth-card">
+          {registered ? <>
+            <div className="auth-card-heading"><div className="auth-icon"><Check size={20} /></div><span className="eyebrow">ACCOUNT CREATED</span><h2>Your account is ready</h2><p>Sign in when you’re ready, or open your workspace now.</p></div>
+            {error && <div className="form-error" role="alert">{error}</div>}
+            <div className="auth-form"><Link className="primary-button auth-submit" to="/login" state={{ email: form.email, accountCreated: true }}>Go to sign in <ArrowRight size={17} /></Link><button className="secondary-button" type="button" onClick={openWorkspace} disabled={submitting}>{submitting ? "Opening…" : "Open workspace"}</button></div>
+          </> : <>
           <div className="auth-card-heading">
             <div className="auth-icon"><LineChart size={20} /></div>
             <span className="eyebrow">{isRegister ? "GET STARTED" : "WELCOME BACK"}</span>
@@ -72,6 +94,7 @@ export default function AuthPage({ mode }) {
             <p>{isRegister ? "Choose the kind of workspace you’re setting up. You can add or join other workspaces later." : "Pick up where your creator insights left off."}</p>
           </div>
 
+          {!isRegister && location.state?.accountCreated && <div className="form-success" role="status"><Check size={16} /> Account created. You can now sign in.</div>}
           {error && <div className="form-error" role="alert">{error}</div>}
           <form className="auth-form" onSubmit={handleSubmit}>
             {isRegister && (
@@ -106,6 +129,7 @@ export default function AuthPage({ mode }) {
           </form>
           <div className="auth-legal">By continuing, you agree to our <span>Terms of Service</span> and <span>Privacy Policy</span>.</div>
           <div className="auth-mobile-switch">{isRegister ? "Already have an account?" : "New to CreatorIQ?"} <Link to={isRegister ? "/login" : "/register"}>{isRegister ? "Sign in" : "Create an account"}</Link></div>
+          </>}
         </div>
         <div className="auth-copyright">© 2026 CreatorIQ. All rights reserved.</div>
       </section>

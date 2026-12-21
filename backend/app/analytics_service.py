@@ -38,6 +38,61 @@ def _nonnegative(value: int | float | None) -> int | float | None:
     return value if value is not None and value >= 0 else None
 
 
+def _hashtag_breakdown(period_content, counter_content, account_by_id, start_date, counter_start, today):
+    """Keep period metrics and current counters separate by platform."""
+    totals = {}
+    sources = [(content, snapshot, "period") for content, snapshot in period_content]
+    sources.extend((content, snapshot, "counter") for content, snapshot in counter_content)
+    for content, snapshot, basis in sources:
+        account = account_by_id.get(content.social_account_id)
+        if account is None or (basis == "counter" and account.platform == "youtube"):
+            continue
+        if basis == "counter":
+            published = content.published_at
+            if published is None or not counter_start <= published.date() <= today:
+                continue
+        elif snapshot is None:
+            published = content.published_at
+            if published is None or not start_date <= published.date() <= today:
+                continue
+
+        text = f"{content.title or ''} {content.description or ''}"
+        tags = {"#" + word.lower() for word in HASHTAG.findall(text)}
+        for tag in tags:
+            key = (account.platform, tag)
+            row = totals.setdefault(key, {
+                "platform": account.platform, "tag": tag, "metric_basis": basis,
+                "posts": 0, "metric_posts": 0, "views": 0,
+                "engagement_posts": 0, "engagements": 0,
+                "rate_views": 0, "rate_engagements": 0,
+            })
+            row["posts"] += 1
+            if snapshot is None:
+                continue
+            views = _nonnegative(snapshot.views)
+            interactions = [_nonnegative(getattr(snapshot, field)) for field in ("likes", "comments", "shares")]
+            engagement = sum(value for value in interactions if value is not None) if any(value is not None for value in interactions) else None
+            if views is not None:
+                row["metric_posts"] += 1
+                row["views"] += views
+            if engagement is not None:
+                row["engagement_posts"] += 1
+                row["engagements"] += engagement
+            if views is not None and engagement is not None:
+                row["rate_views"] += views
+                row["rate_engagements"] += engagement
+
+    result = []
+    for row in totals.values():
+        row["average_views"] = round(row["views"] / row["metric_posts"]) if row["metric_posts"] else None
+        row["views"] = row["views"] if row["metric_posts"] else None
+        row["engagements"] = row["engagements"] if row["engagement_posts"] else None
+        row["engagement_rate"] = round(row["rate_engagements"] / row["rate_views"] * 100, 2) if row["rate_views"] else None
+        del row["rate_views"], row["rate_engagements"]
+        result.append(row)
+    return sorted(result, key=lambda row: (row["posts"], row["tag"]), reverse=True)
+
+
 def _regression_forecast(series: list[float], horizon: int = 7, clamp_zero: bool = True) -> list[float]:
     """Simple least-squares trend extrapolation, intended as a directional estimate."""
     count = len(series)
@@ -517,6 +572,9 @@ def build_analytics_overview(db: Session, user: User, active: ActiveWorkspace, d
         "platform_history": platform_history,
         "content_formats": list(formats.values()),
         "hashtags": hashtags,
+        "hashtag_breakdown": _hashtag_breakdown(
+            latest_content, counter_content, account_by_id, start_date, today - timedelta(days=days - 1), today
+        ),
         "audience": {
             "countries": countries[:12],
             "demographics": demographics[:20],

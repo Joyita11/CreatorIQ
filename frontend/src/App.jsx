@@ -19,6 +19,7 @@ const WorkspacePage = lazy(() => import("./pages/WorkspacePage"));
 const HashtagAnalysisPage = lazy(() => import("./pages/HashtagAnalysisPage"));
 const CollaborationsPage = lazy(() => import("./pages/CollaborationsPage"));
 const PasswordResetPage = lazy(() => import("./pages/PasswordResetPage"));
+const HomePage = lazy(() => import("./pages/HomePage"));
 
 function page(element) {
   return <Suspense fallback={<div className="loading-panel"><span className="loader" /> Loading workspace…</div>}>{element}</Suspense>;
@@ -32,8 +33,9 @@ function WorkspaceUserRoute() {
 export default function App() {
   return (
     <Routes>
-      <Route path="/login" element={page(<AuthPage mode="login" />)} />
-      <Route path="/register" element={page(<AuthPage mode="register" />)} />
+      <Route path="/" element={page(<HomePage />)} />
+      <Route path="/login" element={page(<AuthPage key="login" mode="login" />)} />
+      <Route path="/register" element={page(<AuthPage key="register" mode="register" />)} />
       <Route path="/forgot-password" element={page(<PasswordResetPage mode="forgot" />)} />
       <Route path="/reset-password" element={page(<PasswordResetPage mode="reset" />)} />
       <Route element={<ProtectedRoute />}>
