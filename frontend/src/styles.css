@@ -336,7 +336,7 @@ svg { flex: 0 0 auto; }
 .auth-submit { position: relative; width: 100%; min-height: 43px; margin-top: 4px; font-size: 11px; }
 .auth-submit svg { margin-left: auto; }
 .auth-legal { margin-top: 17px; color: #a1a5b0; font-size: 9px; line-height: 1.6; text-align: center; }
-.auth-legal span { color: #77718e; }
+.auth-legal a { color: #6258c8; font-weight: 700; }
 .auth-copyright { color: #b0b4be; font-size: 9px; text-align: center; }
 .auth-mobile-switch { display: none; color: #999eaa; font-size: 10px; text-align: center; }
 
@@ -1264,6 +1264,7 @@ svg { flex: 0 0 auto; }
 :root[data-theme="dark"] .recharts-cartesian-grid line { stroke: #373d49 !important; }
 :root[data-theme="dark"] .recharts-cartesian-axis-tick text { fill: #aab1be !important; }
 :root[data-theme="dark"] .auth-page .auth-card { color: #e7eaf0; }
+:root[data-theme="dark"] .auth-legal a { color: #b2aaff; }
 :root[data-theme="dark"] .auth-panel { background: #1d2129; }
 :root[data-theme="dark"] .auth-panel-top,
 :root[data-theme="dark"] .auth-card-heading p,

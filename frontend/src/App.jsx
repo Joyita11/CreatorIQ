@@ -19,6 +19,7 @@ const WorkspacePage = lazy(() => import("./pages/WorkspacePage"));
 const HashtagAnalysisPage = lazy(() => import("./pages/HashtagAnalysisPage"));
 const CollaborationsPage = lazy(() => import("./pages/CollaborationsPage"));
 const HomePage = lazy(() => import("./pages/HomePage"));
+const LegalPage = lazy(() => import("./pages/LegalPage"));
 
 function page(element) {
   return <Suspense fallback={<div className="loading-panel"><span className="loader" /> Loading workspace…</div>}>{element}</Suspense>;
@@ -35,6 +36,8 @@ export default function App() {
       <Route path="/" element={page(<HomePage />)} />
       <Route path="/login" element={page(<AuthPage key="login" mode="login" />)} />
       <Route path="/register" element={page(<AuthPage key="register" mode="register" />)} />
+      <Route path="/privacy" element={page(<LegalPage type="privacy" />)} />
+      <Route path="/terms" element={page(<LegalPage type="terms" />)} />
       <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>
           <Route path="/settings" element={page(<SettingsPage />)} />

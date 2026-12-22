@@ -38,7 +38,7 @@ export default function HomePage() {
         <HomeIllustration />
       </section>
       <section className="home-features" aria-label="CreatorIQ features">{features.map(({ icon: Icon, title, description }) => <article key={title}><span className="home-feature-icon"><Icon size={20} /></span><h2>{title}</h2><p>{description}</p></article>)}</section>
-      <footer className="home-footer">© {new Date().getFullYear()} CreatorIQ</footer>
+      <footer className="home-footer"><span>© {new Date().getFullYear()} CreatorIQ</span><nav aria-label="Legal pages"><Link to="/privacy">Privacy Policy</Link><Link to="/terms">Terms of Service</Link></nav></footer>
     </main>
   );
 }

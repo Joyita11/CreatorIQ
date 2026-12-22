@@ -127,7 +127,7 @@ export default function AuthPage({ mode }) {
               {!submitting && <ArrowRight size={17} />}
             </button>
           </form>
-          <div className="auth-legal">By continuing, you agree to our <span>Terms of Service</span> and <span>Privacy Policy</span>.</div>
+          <div className="auth-legal">By continuing, you agree to our <Link to="/terms">Terms of Service</Link> and <Link to="/privacy">Privacy Policy</Link>.</div>
           <div className="auth-mobile-switch">{isRegister ? "Already have an account?" : "New to CreatorIQ?"} <Link to={isRegister ? "/login" : "/register"}>{isRegister ? "Sign in" : "Create an account"}</Link></div>
           </>}
         </div>
