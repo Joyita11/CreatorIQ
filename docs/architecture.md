@@ -96,7 +96,6 @@ The account role identifies a creator, agency, marketing user, or platform admin
 | POST/DELETE | `/api/integrations/accounts/{id}/sync` or `/api/integrations/accounts/{id}` | Signed in | Sync or disconnect Meta and LinkedIn accounts |
 | GET/POST/PATCH/DELETE | `/api/revenue` and `/api/revenue/{id}` | Creator or marketing workspace member/manager | Track own income; read creator revenue only with creator permission |
 | GET/POST/PATCH | `/api/collaborations` and `/api/collaborations/{id}` | Shared agency/marketing and creator workspace managers | Propose sponsorships and move them through creator acceptance and delivery |
-| POST | `/api/auth/forgot-password`, `/api/auth/reset-password` | Public, generic response | Email or locally log a short-lived reset link; reset tokens are hashed and single-use |
 | GET/PATCH | `/api/notifications` and `/api/notifications/{id}/read` | Signed-in workspace member | Read and clear in-app alerts |
 | GET/POST/PATCH/DELETE | `/api/reports/schedules` | Workspace member/manager | Schedule workspace-scoped CSV reports |
 | POST/GET | `/api/reports/runs` and `/api/reports/runs/{id}/download` | Workspace member | Generate and download report files |
@@ -109,7 +108,7 @@ The account role identifies a creator, agency, marketing user, or platform admin
 
 - Local development uses Vite on port 5173 and FastAPI on port 8000. Compose serves the built React app from Nginx and proxies `/api` to FastAPI on the same origin.
 - SQLite is the no-container local default; PostgreSQL 16 is used by Docker Compose.
-- Alembic revisions 0002–0008 add analytics, workspace access, and campaign records; revision 0009 adds revenue, notifications, scheduled reports, and report history; revision 0010 adds sponsorships and password-reset tokens; revision 0011 adds creator-approved revenue sharing; revision 0012 removes KPI monitoring and its saved targets; revision 0013 enables revenue sharing on existing approved marketing links.
+- Alembic revisions 0002–0008 add analytics, workspace access, and campaign records; revision 0009 adds revenue, notifications, scheduled reports, and report history; revision 0010 adds sponsorships and password-reset tokens; revision 0011 adds creator-approved revenue sharing; revision 0012 removes KPI monitoring and its saved targets; revision 0013 enables revenue sharing on existing approved marketing links; revision 0014 removes the unused password-reset table.
 - Provider OAuth setup and Bash run commands are in the root [README](../README.md).
 - Docker Compose health checks cover PostgreSQL, API database readiness, and the Nginx frontend.
 - The report and payment-alert loop runs inside the API lifespan. Keep one API instance unless scheduling moves to a dedicated singleton worker.

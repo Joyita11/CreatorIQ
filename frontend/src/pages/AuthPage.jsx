@@ -121,7 +121,7 @@ export default function AuthPage({ mode }) {
                 </button>
               </span>
             </label>
-            {!isRegister && <div className="form-meta"><span>Use your registered email</span><Link to="/forgot-password">Forgot password?</Link></div>}
+            {!isRegister && <div className="form-meta"><span>Use your registered email</span></div>}
             <button className="primary-button auth-submit" type="submit" disabled={submitting}>
               {submitting ? "Please wait…" : isRegister ? "Create account" : "Sign in"}
               {!submitting && <ArrowRight size={17} />}

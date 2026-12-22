@@ -916,21 +916,6 @@ svg { flex: 0 0 auto; }
 .collaboration-details p { margin: 5px 0 0; color: #626776; font-size: 10px; line-height: 1.5; white-space: pre-line; }
 .collaboration-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .collaboration-actions .primary-button, .collaboration-actions .secondary-button { min-height: 34px; font-size: 10px; }
-.password-page { display: grid; min-height: 100vh; padding: 24px; place-items: center; background: #f5f6f8; }
-.password-card { width: min(100%, 440px); padding: 30px; background: #fff; border: 1px solid #eceef2; border-radius: 15px; box-shadow: 0 16px 48px #26283a12; }
-.password-brand { margin: 0 0 34px; }
-.password-card-icon { display: grid; width: 42px; height: 42px; margin-bottom: 18px; place-items: center; color: #6258c8; background: #f0effb; border-radius: 11px; }
-.password-card h1 { margin: 8px 0; color: #292b39; font-family: Manrope, sans-serif; font-size: 24px; letter-spacing: -.7px; }
-.password-card > p { margin: 0 0 22px; color: #858a98; font-size: 11px; line-height: 1.6; }
-.password-reset-form { display: flex; flex-direction: column; gap: 14px; }
-.password-reset-form .auth-submit { margin-top: 3px; }
-.password-back-link { display: inline-flex; align-items: center; gap: 7px; margin-top: 21px; color: #676c7a; font-size: 10px; font-weight: 700; }
-.password-back-link:hover { color: #5548c4; }
-.password-success { display: flex; gap: 11px; padding: 13px; background: #edf8f3; border: 1px solid #d8f0e6; border-radius: 9px; }
-.password-success > span { display: grid; width: 25px; height: 25px; flex: 0 0 auto; place-items: center; color: #278b70; background: #dbf3e9; border-radius: 50%; }
-.password-success strong { color: #34725f; font-size: 11px; }
-.password-success p { margin: 5px 0 0; color: #648477; font-size: 10px; line-height: 1.5; }
-.password-success small { display: block; margin-top: 8px; color: #648477; font-size: 9px; line-height: 1.45; }
 .theme-toggle { width: 34px; height: 34px; color: #777c8a; border: 1px solid transparent; }
 .theme-toggle:hover { color: var(--purple); border-color: #e8e6f5; }
 .form-meta a { color: #6558d3; font-weight: 700; }
@@ -959,7 +944,6 @@ svg { flex: 0 0 auto; }
 :root[data-theme="dark"] .panel,
 :root[data-theme="dark"] .metric-card,
 :root[data-theme="dark"] .collaboration-card,
-:root[data-theme="dark"] .password-card { background: var(--surface); border-color: #30333d; }
 :root[data-theme="dark"] .topbar { background: rgba(32, 35, 43, .94); }
 :root[data-theme="dark"] .page-footer,
 :root[data-theme="dark"] .sidebar-user { border-color: #30333d; }
@@ -968,7 +952,6 @@ svg { flex: 0 0 auto; }
 :root[data-theme="dark"] .panel-heading h2,
 :root[data-theme="dark"] .collaboration-card-head h3,
 :root[data-theme="dark"] .hashtag-insight-panel h2,
-:root[data-theme="dark"] .password-card h1,
 :root[data-theme="dark"] .metric-value { color: #edf0f7; }
 :root[data-theme="dark"] .workspace-switch-wrap,
 :root[data-theme="dark"] .workspace-select,
@@ -1025,11 +1008,6 @@ svg { flex: 0 0 auto; }
 :root[data-theme="dark"] .collaboration-status-completed { color: #72d3bc; background: #203a38; }
 :root[data-theme="dark"] .collaboration-status-declined,
 :root[data-theme="dark"] .collaboration-status-cancelled { color: #efadb5; background: #402d34; }
-:root[data-theme="dark"] .password-page { background: #15171d; }
-:root[data-theme="dark"] .password-success { background: #203a38; border-color: #2c514a; }
-:root[data-theme="dark"] .password-success strong,
-:root[data-theme="dark"] .password-success p,
-:root[data-theme="dark"] .password-success small { color: #9ddbc7; }
 :root[data-theme="dark"] .chart-tooltip { color: #c4c8d3; background: #252832; border-color: #3b3f4a; }
 :root[data-theme="dark"] .chart-tooltip strong { color: #eef0f7; }
 :root[data-theme="dark"] .form-error { color: #ffc6cc; background: #402d34; border-color: #66404a; }
@@ -1042,7 +1020,6 @@ svg { flex: 0 0 auto; }
   .hashtag-table-heading { align-items: flex-start; flex-direction: column; }
   .hashtag-search { width: 100%; }
   .hashtag-chart { height: 220px; }
-  .password-card { padding: 22px; }
 }
 @media (max-width: 1180px) {
   .dashboard-page .metric-grid[aria-label="Campaign performance summary"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -1095,7 +1072,6 @@ svg { flex: 0 0 auto; }
 :root[data-theme="dark"] .metric-card,
 :root[data-theme="dark"] .settings-card,
 :root[data-theme="dark"] .admin-panel,
-:root[data-theme="dark"] .password-card,
 :root[data-theme="dark"] .collaboration-card,
 :root[data-theme="dark"] .integration-provider-card,
 :root[data-theme="dark"] .hashtag-card,
@@ -1124,7 +1100,6 @@ svg { flex: 0 0 auto; }
 :root[data-theme="dark"] .admin-panel h2,
 :root[data-theme="dark"] .metric-value,
 :root[data-theme="dark"] .hashtag-insight-panel h2,
-:root[data-theme="dark"] .password-card h1,
 :root[data-theme="dark"] .collaboration-card-head h3 { color: #edf0f6; }
 :root[data-theme="dark"] .page-heading p,
 :root[data-theme="dark"] .panel-heading p,
@@ -1278,21 +1253,14 @@ svg { flex: 0 0 auto; }
 :root[data-theme="dark"] .collaboration-status-cancelled { color: #f0aab5; background: #432f36; }
 :root[data-theme="dark"] .collaboration-status-accepted,
 :root[data-theme="dark"] .collaboration-status-in_progress { color: #d0caff; background: #343249; }
-:root[data-theme="dark"] .password-page,
 :root[data-theme="dark"] .auth-page { color: #e7eaf0; background: #171a20; }
 :root[data-theme="dark"] .auth-form-side { background: #1d2129; }
 :root[data-theme="dark"] .auth-card-heading h2,
 :root[data-theme="dark"] .auth-brand { color: #edf0f6; }
-:root[data-theme="dark"] .password-card > p,
-:root[data-theme="dark"] .password-back-link { color: #b6bdc9; }
 :root[data-theme="dark"] .chart-tooltip { color: #c4cad5; background: #262b34; border-color: #3b414e; }
 :root[data-theme="dark"] .chart-tooltip strong { color: #edf0f6; }
 :root[data-theme="dark"] .form-error { color: #ffc6cc; background: #432f36; border-color: #66404a; }
-:root[data-theme="dark"] .form-success,
-:root[data-theme="dark"] .password-success { color: #a5e2ce; background: #263e39; border-color: #36584f; }
-:root[data-theme="dark"] .password-success strong,
-:root[data-theme="dark"] .password-success p,
-:root[data-theme="dark"] .password-success small { color: #a5e2ce; }
+:root[data-theme="dark"] .form-success { color: #a5e2ce; background: #263e39; border-color: #36584f; }
 :root[data-theme="dark"] .recharts-cartesian-grid line { stroke: #373d49 !important; }
 :root[data-theme="dark"] .recharts-cartesian-axis-tick text { fill: #aab1be !important; }
 :root[data-theme="dark"] .auth-page .auth-card { color: #e7eaf0; }

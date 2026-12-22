@@ -18,7 +18,6 @@ const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 const WorkspacePage = lazy(() => import("./pages/WorkspacePage"));
 const HashtagAnalysisPage = lazy(() => import("./pages/HashtagAnalysisPage"));
 const CollaborationsPage = lazy(() => import("./pages/CollaborationsPage"));
-const PasswordResetPage = lazy(() => import("./pages/PasswordResetPage"));
 const HomePage = lazy(() => import("./pages/HomePage"));
 
 function page(element) {
@@ -36,8 +35,6 @@ export default function App() {
       <Route path="/" element={page(<HomePage />)} />
       <Route path="/login" element={page(<AuthPage key="login" mode="login" />)} />
       <Route path="/register" element={page(<AuthPage key="register" mode="register" />)} />
-      <Route path="/forgot-password" element={page(<PasswordResetPage mode="forgot" />)} />
-      <Route path="/reset-password" element={page(<PasswordResetPage mode="reset" />)} />
       <Route element={<ProtectedRoute />}>
         <Route element={<AppShell />}>
           <Route path="/settings" element={page(<SettingsPage />)} />

@@ -170,8 +170,6 @@ Open **Team & access** to create an invitation. This local project does not send
 - **Hashtag analysis:** search and compare observed tag counts, views, and engagement across synced content. These results show associations only.
 - **Marketing revenue:** the dashboard separates workspace income from creator-approved shared revenue, grouped by currency.
 - **Dark mode:** use the moon/sun control in the top bar; the preference is saved in this browser.
-- **Password reset:** request a single-use reset link that expires in 30 minutes. Configure the optional `SMTP_*` values in the root `.env` to deliver email. For local development without SMTP, the API terminal prints the link. The endpoint uses the same response for known and unknown accounts.
-
 After updating the project, apply the new migration before running a locally started API:
 
 ~~~bash
@@ -179,7 +177,7 @@ cd "/c/Users/Joyita Mukherjee/OneDrive/MyDoc/ChatGPT/Infosys Project/backend"
 ../.venv/Scripts/python.exe -m alembic upgrade head
 ~~~
 
-Migrations `0004_workspaces_and_access` and `0005_invitation_recipient_workspace` add the workspace tables and bind creator shares to one named organization workspace. Existing social accounts are attached to per-user workspaces while their records are preserved. Revision `0012_remove_kpi_monitoring` drops KPI targets; revision `0013_marketing_revenue_sync` enables revenue sharing on already approved creator–marketing links. Run `alembic upgrade head` before starting the API after pulling this change.
+Migrations `0004_workspaces_and_access` and `0005_invitation_recipient_workspace` add the workspace tables and bind creator shares to one named organization workspace. Existing social accounts are attached to per-user workspaces while their records are preserved. Revision `0012_remove_kpi_monitoring` drops KPI targets; revision `0013_marketing_revenue_sync` enables revenue sharing on already approved creator–marketing links; revision `0014_remove_password_reset` removes the password-reset table. Run `alembic upgrade head` before starting the API after pulling this change.
 
 ## Prepare the deployment bundle
 

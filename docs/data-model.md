@@ -1,6 +1,6 @@
 # CreatorIQ data model
 
-This design follows the architecture and scope in the project brief. Revisions 0001–0008 implement accounts, social analytics, workspace memberships, campaigns, and explicit creator sharing. Revision 0009 adds Milestone 3 revenue, notifications, scheduled reports, and generated exports. Revisions 0010–0011 add sponsorship/password-reset records and opt-in revenue sharing. Revision 0012 removes KPI monitoring and its saved targets.
+This design follows the architecture and scope in the project brief. Revisions 0001–0008 implement accounts, social analytics, workspace memberships, campaigns, and explicit creator sharing. Revision 0009 adds Milestone 3 revenue, notifications, scheduled reports, and generated exports. Revisions 0010–0011 add sponsorship records and opt-in revenue sharing. Revision 0012 removes KPI monitoring and its saved targets; revision 0014 removes unused password-reset storage.
 
 ## Milestone 1 relational schema
 
@@ -69,7 +69,6 @@ The YouTube adapter stores 7- or 30-day per-video snapshots plus daily channel d
 | scheduled_reports | Workspace 1 to many | Persist a weekly/monthly CSV schedule | report type, cadence, next/last run, active state |
 | report_runs | Workspace 1 to many; optionally from a schedule | Store a generated CSV and its run state | file name, CSV content, report type, status, created time |
 | sponsorship_deals | Partner workspace and creator workspace | Track a proposal and its shared status, deliverables, compensation, and target date | proposed, accepted, in progress, completed, declined, cancelled |
-| password_reset_tokens | User 1 to many | Hashed, single-use reset tokens with a 30-minute expiry | token hash, expiry, used time |
 
 Revenue records are readable in their owning workspace. Marketing workspaces with approved creator access also receive read-only creator revenue, grouped in the original currency; creators can revoke this from Team & access. Agency analytics grants do not expose revenue. Revision 0013 enables revenue sharing on existing approved creator–marketing links and pending marketing invitations. Sponsorship proposals can be created only for creator workspaces shared with the proposing agency or marketing workspace. Report source data is selected using the active workspace's existing access rules. Generated exports are removed after 90 days and notifications after 180 days. CSV output is stored in PostgreSQL/SQLite for download; it is not sent by email.
 
@@ -82,4 +81,4 @@ Revenue records are readable in their owning workspace. Marketing workspaces wit
 | Redis | Short-lived cache, job coordination, and real-time metric reads | Later |
 | Object storage/data warehouse | Raw exports, reports, and aggregated historical analytics | Later |
 
-For local runs, SQLite is the default and Alembic revisions 0001–0012 create the project schema. Revision 0004 backfills one workspace and owner membership per existing user, then attaches that user's existing social accounts and OAuth states; it preserves user and analytics records. Revision 0005 binds creator-share invitations to one organization workspace. Revision 0009 introduces the Milestone 3 tables; revision 0010 adds sponsorship collaborations and password-reset tokens; revision 0011 adds consent-based revenue sharing; revision 0012 drops saved KPI targets. Docker Compose uses PostgreSQL 16. Both use the same SQLAlchemy relational model.
+For local runs, SQLite is the default and Alembic revisions 0001–0014 create the project schema. Revision 0004 backfills one workspace and owner membership per existing user, then attaches that user's existing social accounts and OAuth states; it preserves user and analytics records. Revision 0005 binds creator-share invitations to one organization workspace. Revision 0009 introduces the Milestone 3 tables; revision 0010 adds sponsorship collaborations; revision 0011 adds consent-based revenue sharing; revision 0012 drops saved KPI targets; revision 0014 removes the unused password-reset table. Docker Compose uses PostgreSQL 16. Both use the same SQLAlchemy relational model.

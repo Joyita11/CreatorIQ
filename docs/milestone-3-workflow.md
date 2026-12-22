@@ -73,5 +73,4 @@ Extend the Milestone 2 creator analytics product with basic financial tracking, 
 - Marketing workspaces can track their own revenue records and include them in revenue exports. Their records are isolated from creator workspace finances.
 - Supported social connectors are YouTube, Meta (Instagram/Facebook), and LinkedIn. X/Twitter is not included because this project has no X API connector.
 - Alembic revision `0012_remove_kpi_monitoring` removes KPI monitoring and its saved targets.
-- Password reset uses an expiring, hashed, single-use token. SMTP can deliver the email; local development logs the link in the API terminal.
 - Dashboard theme preference is stored per browser, and hashtag analysis is available as a searchable view using synced post data.

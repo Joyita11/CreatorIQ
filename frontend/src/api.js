@@ -53,8 +53,6 @@ export const api = {
   register: (payload) =>
     request("/auth/register", { method: "POST", body: JSON.stringify(payload) }),
   login: (payload) => request("/auth/login", { method: "POST", body: JSON.stringify(payload) }),
-  forgotPassword: (email) => request("/auth/forgot-password", { method: "POST", body: JSON.stringify({ email }) }),
-  resetPassword: (token, password) => request("/auth/reset-password", { method: "POST", body: JSON.stringify({ token, password }) }),
   me: () => request("/auth/me"),
   dashboard: () => request("/dashboard/overview"),
   analytics: (days = 30) => request("/analytics/overview?days=" + days),
